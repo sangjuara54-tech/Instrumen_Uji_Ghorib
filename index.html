@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumen Uji Bacaan Ghorib Al-Qur'an - Yanbu'a Jilid 6</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk Teks Arab & Modern -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-arab {
+            font-family: 'Amiri', 'Traditional Arabic', serif;
+            direction: rtl;
+        }
+        /* Efek latar belakang islami yang lembut */
+        .bg-islamic {
+            background-color: #064e3b;
+            background-image: radial-gradient(#047857 1px, transparent 1px), radial-gradient(#047857 1px, #064e3b 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        /* Kustomisasi scrollbar agar rapi */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(6, 78, 59, 0.05);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-islamic min-h-screen flex flex-col items-center justify-between p-4 text-slate-800">
+
+    <!-- Header / Judul Dekoratif -->
+    <div class="text-center mt-3 mb-2">
+        <span class="inline-block px-3 py-1 bg-amber-400 text-emerald-950 font-bold text-xs uppercase tracking-widest rounded-full shadow-md mb-1">
+            ✨ Materi Munaqosah • Sumber: Yanbu'a Jilid 6 ✨
+        </span>
+        <h2 class="text-white text-base md:text-lg font-bold tracking-wide drop-shadow-md">Instrumen Uji Bacaan Ghorib Al-Qur'an</h2>
+    </div>
+
+    <!-- KONTAIN UTAMA -->
+    <div class="w-full max-w-5xl my-auto">
+
+        <!-- HALAMAN 1: TAMPILAN UTAMA (GRID ANGKA) -->
+        <div id="view-menu" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 md:p-8 border-4 border-amber-400/40 transition-all">
+            <div class="text-center mb-5">
+                <h1 class="text-2xl md:text-3xl font-extrabold text-emerald-900 mb-2">Daftar Nomor Butir Uji</h1>
+                <p class="text-slate-600 text-sm">Tersedia <span id="total-info" class="font-bold text-emerald-800">83</span> butir bacaan ghorib (Yanbu'a Jilid 6); nomor yang telah dibuka akan otomatis disembunyikan dari daftar.</p>
+            </div>
+
+            <!-- Panel Kontrol -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6 bg-emerald-50 p-4 rounded-2xl border border-emerald-200 gap-3">
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-bold text-emerald-900">Sisa Angka: <span id="sisa-count" class="text-amber-600 font-extrabold text-xl">83</span> <span class="text-xs font-normal text-slate-500">/ <span id="total-count">83</span></span></span>
+                </div>
+                <div class="space-x-2">
+                    <button onclick="pilihAcakOtomatis()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-sm font-bold rounded-xl shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer">
+                        🎲 Pilih Acak
+                    </button>
+                    <button onclick="resetAplikasi()" class="px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold rounded-xl transition cursor-pointer">
+                        🔄 Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Angka Dinamis sesuai jumlah bacaan ghorib -->
+            <div id="grid-angka" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2.5 max-h-[55vh] overflow-y-auto p-1 custom-scroll">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+
+        <!-- HALAMAN 2: TAMPILAN HALAMAN AYAT -->
+        <div id="view-ayat" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 md:p-10 text-center border-4 border-amber-400/40 transition-all relative overflow-hidden">
+            <!-- Ornamen hiasan pojok -->
+            <div class="absolute top-0 left-0 w-20 h-20 bg-amber-400/20 rounded-br-full pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-20 h-20 bg-amber-400/20 rounded-bl-full pointer-events-none"></div>
+
+            <div class="inline-block px-5 py-2 bg-gradient-to-r from-amber-400 to-amber-500 text-emerald-950 font-extrabold rounded-full text-sm shadow-md mb-4">
+                🌟 Pilihan Angka ke-<span id="display-nomor"></span> 🌟
+            </div>
+
+            <!-- Kotak Teks Ayat -->
+            <div class="my-3 p-6 md:p-8 bg-gradient-to-b from-emerald-50/60 to-emerald-100/40 border-2 border-amber-300 rounded-3xl shadow-inner max-h-[460px] overflow-y-auto custom-scroll flex flex-col items-center justify-start">
+                <p id="display-teks" class="font-arab text-2xl md:text-3xl text-emerald-950 leading-[2.6] md:leading-[2.8] mb-6 tracking-wide text-center w-full px-2"></p>
+                <div class="w-32 h-0.5 bg-amber-400 my-2"></div>
+                <p id="display-surat" class="text-sm md:text-base font-bold text-emerald-800 mt-2 bg-white/90 px-5 py-2 rounded-full shadow-sm border border-emerald-200"></p>
+
+                <!-- Tombol & Kotak Keterangan Hukum Bacaan (Untuk Penguji) -->
+                <div class="mt-4 w-full max-w-2xl">
+                    <button id="btn-toggle-materi" onclick="toggleMateri()" class="px-4 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold rounded-full border border-amber-300 transition cursor-pointer">
+                        👁️ Tampilkan Kunci Bacaan Ghorib
+                    </button>
+                    <div id="box-materi" class="hidden mt-3 p-4 bg-white/95 rounded-2xl border border-emerald-200 shadow-sm text-center">
+                        <span id="display-kategori" class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-0.5 rounded-full mb-2"></span>
+                        <p id="display-materi" class="text-sm md:text-base font-semibold text-slate-800 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Kembali -->
+            <button onclick="kembaliKeMenu()" class="mt-6 px-8 py-3.5 bg-gradient-to-r from-emerald-700 to-teal-800 hover:from-emerald-800 hover:to-teal-900 text-white font-extrabold rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 cursor-pointer">
+                ← Kembali ke Pilihan Angka
+            </button>
+        </div>
+
+    </div>
+
+    <!-- FOOTER / TANDA PEMBUAT -->
+    <footer class="mt-3 mb-1 text-center">
+        <p class="text-emerald-300/75 text-[11px] tracking-wider">Sumber Materi: Yanbu'a Jilid 6 • Dibuat oleh agusniam</p>
+    </footer>
+
+    <script>
+        // Seluruh 83 Potongan Ayat sesuai dokumen ghorib 1.2.docx
+        const daftarAyat = {
+            1: { arab: "وَاِذْ جَعَلْنَا الْبَيْتَ مَثَابَةً لِّلنَّاسِ وَاَمْنًاۗ وَاتَّخِذُوْا مِنْ مَّقَامِ اِبْرٰهٖمَ مُصَلًّىۗ وَعَهِدْنَآ اِلٰٓى اِبْرٰهٖمَ وَاِسْمٰعِيْلَ اَنْ طَهِّرَا بَيْتِيَ لِلطَّاۤىِٕفِيْنَ وَالْعٰكِفِيْنَ وَالرُّكَّعِ السُّجُوْدِ ١٢٥", keterangan: "QS. Al-Baqarah: 125", materi: "اَنْ طَهِّرَا  Ro-nya tetap dibaca panjang", kategori: "Hukum Alif • Alif didahului fathah tetap dibaca panjang" },
+            2: { arab: "وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوْٓا اَيْدِيَهُمَا جَزَاۤءًۢ بِمَا كَسَبَا نَكَالًا مِّنَ اللّٰهِ ۗوَاللّٰهُ عَزِيْزٌ حَكِيْمٌ ٣٨", keterangan: "QS. Al-Ma'idah: 38", materi: "بِمَا كَسَبَا  Ba-nya tetap dibaca panjang", kategori: "Hukum Alif • Alif didahului fathah tetap dibaca panjang" },
+            3: { arab: "وَظَلَّلْنَا عَلَيْكُمُ الْغَمَامَ وَاَنْزَلْنَا عَلَيْكُمُ الْمَنَّ وَالسَّلْوٰى ۗ كُلُوْا مِنْ طَيِّبٰتِ مَا رَزَقْنٰكُمْ ۗ وَمَا ظَلَمُوْنَا وَلٰكِنْ كَانُوْٓا اَنْفُسَهُمْ يَظْلِمُوْنَ", keterangan: "QS. Al-Baqarah: 57", materi: "وَمَا ظَلَمُوْنَا  Na-nya tetap dibaca panjang", kategori: "Hukum Alif • Alif didahului fathah tetap dibaca panjang" },
+            4: { arab: "كَذٰلِكَ اَرْسَلْنٰكَ فِيْٓ اُمَّةٍ قَدْ خَلَتْ مِنْ قَبْلِهَآ اُمَمٌ لِّتَتْلُوَا۟ عَلَيْهِمُ الَّذِيْٓ اَوْحَيْنَآ اِلَيْكَ وَهُمْ يَكْفُرُوْنَ بِالرَّحْمٰنِۗ قُلْ هُوَ رَبِّيْ لَآ اِلٰهَ اِلَّا هُوَۚ عَلَيْهِ تَوَكَّلْتُ وَاِلَيْهِ مَتَابِ ٣٠", keterangan: "QS. Ar-Ra'd: 30", materi: "لِّتَتْلُوَا۟  Jika dibaca waqof Wawnya dibaca sukun, jika dibaca washol Wawnya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            5: { arab: "وَمَآ اٰتَيْتُمْ مِّنْ رِّبًا لِّيَرْبُوَا۟ فِيْٓ اَمْوَالِ النَّاسِ فَلَا يَرْبُوْا عِنْدَ اللّٰهِ ۚوَمَآ اٰتَيْتُمْ مِّنْ زَكٰوةٍ تُرِيْدُوْنَ وَجْهَ اللّٰهِ فَاُولٰۤىِٕكَ هُمُ الْمُضْعِفُوْنَ ٣٩", keterangan: "QS. Ar-Rum: 39", materi: "لِّيَرْبُوَا۟   Jika dibaca waqof Wawnya dibaca sukun, jika dibaca washol Wawnya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            6: { arab: "فَاِذَا لَقِيْتُمُ الَّذِيْنَ كَفَرُوْا فَضَرْبَ الرِّقَابِۗ حَتّٰٓى اِذَآ اَثْخَنْتُمُوْهُمْ فَشُدُّوا الْوَثَاقَۖ فَاِمَّا مَنًّاۢ بَعْدُ وَاِمَّا فِدَاۤءً حَتّٰى تَضَعَ الْحَرْبُ اَوْزَارَهَا ەۛ ذٰلِكَ ۛ وَلَوْ يَشَاۤءُ اللّٰهُ لَانْتَصَرَ مِنْهُمْ وَلٰكِنْ لِّيَبْلُوَا۟ بَعْضَكُمْ بِبَعْضٍۗ وَالَّذِيْنَ قُتِلُوْا فِيْ سَبِيْلِ اللّٰهِ فَلَنْ يُّضِلَّ اَعْمَالَهُمْ ٤", keterangan: "QS. Muhammad: 4", materi: "لِّيَبْلُوَا۟  Jika dibaca waqof Wawnya dibaca sukun, jika dibaca washol Wawnya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            7: { arab: "وَلَنَبْلُوَنَّكُمْ حَتّٰى نَعْلَمَ الْمُجٰهِدِيْنَ مِنْكُمْ وَالصّٰبِرِيْنَۙ وَنَبْلُوَا۟ اَخْبَارَكُمْ ٣١", keterangan: "QS. Muhammad: 31", materi: "وَنَبْلُوَا۟  Jika dibaca waqof Wawnya dibaca sukun, jika dibaca washol Wawnya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            8: { arab: "وَّرَبَطْنَا عَلٰى قُلُوْبِهِمْ اِذْ قَامُوْا فَقَالُوْا رَبُّنَا رَبُّ السَّمٰوٰتِ وَالْاَرْضِ لَنْ نَّدْعُوَا۟ مِنْ دُوْنِهٖٓ اِلٰهًا لَّقَدْ قُلْنَآ اِذًا شَطَطًا ١٤", keterangan: "QS. Al-Kahfi: 14", materi: "لَنْ نَّدْعُوَا۟  Jika dibaca waqof Wawnya dibaca sukun, jika dibaca washol Wawnya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            9: { arab: "كَاَنْ لَّمْ يَغْنَوْا فِيْهَا ۗ اَلَآ اِنَّ ثَمُوْدَا۟ كَفَرُوْا رَبَّهُمْ ۗ اَلَا بُعْدًا لِّثَمُوْدَ ࣖ", keterangan: "QS. Hud: 68", materi: "ثَمُوْدَا۟  Jika dibaca waqof Dalnya dibaca sukun, jika dibaca washol Dalnya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            10: { arab: "وَعَادًا وَّثَمُوْدَا۟ وَقَدْ تَّبَيَّنَ لَكُمْ مِّنْ مَّسٰكِنِهِمْۗ وَزَيَّنَ لَهُمُ الشَّيْطٰنُ اَعْمَالَهُمْ فَصَدَّهُمْ عَنِ السَّبِيْلِ وَكَانُوْا مُسْتَبْصِرِيْنَ ۙ", keterangan: "QS. Al-'Ankabut: 38", materi: "ثَمُوْدَا۟  Jika dibaca waqof Dalnya dibaca sukun, jika dibaca washol Dalnya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            11: { arab: "قَوَارِيْرَا۟ مِنْ فِضَّةٍ قَدَّرُوْهَا تَقْدِيْرًا", keterangan: "QS. Al-Insan: 16", materi: "قَوَارِيْرَا۟ مِنْ فِضَّةٍ  Jika dibaca waqof  Ro-nya dibaca sukun, jika dibaca washol Ro-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di akhir kalimat dibaca pendek" },
+            12: { arab: "وَلَا تَقُوْلَنَّ لِشَا۟يْءٍ اِنِّيْ فَاعِلٌ ذٰلِكَ غَدًاۙ", keterangan: "QS. Al-Kahfi: 23", materi: "لِشَا۟يْءٍ  Alif didahului fathah dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di tengah kalimat dibaca pendek" },
+            13: { arab: "يٰبَنِيَّ اذْهَبُوْا فَتَحَسَّسُوْا مِنْ يُّوْسُفَ وَاَخِيْهِ وَلَا تَا۟يْـَٔسُوْا مِنْ رَّوْحِ اللّٰهِ ۗاِنَّهٗ لَا يَا۟يْـَٔسُ مِنْ رَّوْحِ اللّٰهِ اِلَّا الْقَوْمُ الْكٰفِرُوْنَ", keterangan: "QS. Yusuf: 87", materi: "وَلَا تَا۟يْـَٔسُوْا  Alif didahului fathah dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di tengah kalimat dibaca pendek" },
+            14: { arab: "يٰبَنِيَّ اذْهَبُوْا فَتَحَسَّسُوْا مِنْ يُّوْسُفَ وَاَخِيْهِ وَلَا تَا۟يْـَٔسُوْا مِنْ رَّوْحِ اللّٰهِ ۗاِنَّهٗ لَا يَا۟يْـَٔسُ مِنْ رَّوْحِ اللّٰهِ اِلَّا الْقَوْمُ الْكٰفِرُوْنَ", keterangan: "QS. Yusuf: 87", materi: "لَا يَا۟يْـَٔسُ  Alif didahului fathah dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di tengah kalimat dibaca pendek" },
+            15: { arab: "وَلَوْ اَنَّ قُرْاٰنًا سُيِّرَتْ بِهِ الْجِبَالُ اَوْ قُطِّعَتْ بِهِ الْاَرْضُ اَوْ كُلِّمَ بِهِ الْمَوْتٰىۗ بَلْ لِّلّٰهِ الْاَمْرُ جَمِيْعًاۗ اَفَلَمْ يَا۟يْـَٔسِ الَّذِيْنَ اٰمَنُوْٓا اَنْ لَّوْ يَشَاۤءُ اللّٰهُ لَهَدَى النَّاسَ جَمِيْعًاۗ وَلَا يَزَالُ الَّذِيْنَ كَفَرُوْا تُصِيْبُهُمْ بِمَا صَنَعُوْا قَارِعَةٌ اَوْ تَحُلُّ قَرِيْبًا مِّنْ دَارِهِمْ حَتّٰى يَأْتِيَ وَعْدُ اللّٰهِ ۗاِنَّ اللّٰهَ لَا يُخْلِفُ الْمِيْعَادَ ࣖ", keterangan: "QS. Ar-Ra'd: 31", materi: "اَفَلَمْ يَا۟يْـَٔسِ   Alif didahului fathah dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di tengah kalimat dibaca pendek" },
+            16: { arab: "لَاُعَذِّبَنَّهٗ عَذَابًا شَدِيْدًا اَوْ لَاَا۟ذْبَحَنَّهٗٓ اَوْ لَيَأْتِيَنِّيْ بِسُلْطٰنٍ مُّبِيْنٍ", keterangan: "QS. An-Naml: 21", materi: "لَاَا۟ذْبَحَنَّهٗٓ   Alif didahului fathah dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah di tengah kalimat dibaca pendek" },
+            17: { arab: "اِذْ جَاۤءُوْكُمْ مِّنْ فَوْقِكُمْ وَمِنْ اَسْفَلَ مِنْكُمْ وَاِذْ زَاغَتِ الْاَبْصَارُ وَبَلَغَتِ الْقُلُوْبُ الْحَنَاجِرَ وَتَظُنُّوْنَ بِاللّٰهِ الظُّنُوْنَا۠ ۗ هُنَالِكَ ابْتُلِيَ الْمُؤْمِنُوْنَ وَزُلْزِلُوْا زِلْزَالًا شَدِيْدًا", keterangan: "QS. Al-Ahzab: 10-11", materi: "الظُّنُوْنَا۠  Jika dibaca waqof Na-nya tetap dibaca panjang, jjika dibaca washol Na-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            18: { arab: "يَوْمَ تُقَلَّبُ وُجُوْهُهُمْ فِى النَّارِ يَقُوْلُوْنَ يٰلَيْتَنَآ اَطَعْنَا اللّٰهَ وَاَطَعْنَا الرَّسُوْلَا۠ وَقَالُوْا رَبَّنَآ اِنَّآ اَطَعْنَا سَادَتَنَا وَكُبَرَاۤءَنَا فَاَضَلُّوْنَا السَّبِيْلَا۠", keterangan: "QS. Al-Ahzab: 66-67", materi: "الرَّسُوْلَا۠   Jika dibaca waqof La-nya tetap dibaca panjang, jjika dibaca washol La-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            19: { arab: "وَقَالُوْا رَبَّنَآ اِنَّآ اَطَعْنَا سَادَتَنَا وَكُبَرَاۤءَنَا فَاَضَلُّوْنَا السَّبِيْلَا۠ رَبَّنَآ اٰتِهِمْ ضِعْفَيْنِ مِنَ الْعَذَابِ وَالْعَنْهُمْ لَعْنًا كَبِيْرًا ࣖ", keterangan: "QS. Al-Ahzab: 67-68", materi: "السَّبِيْلَا۠  Jika dibaca waqof La-nya tetap dibaca panjang, jjika dibaca washol La-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            20: { arab: "لٰكِنَّا۠ هُوَ اللّٰهُ رَبِّيْ وَلَآ اُشْرِكُ بِرَبِّيْٓ اَحَدًا", keterangan: "QS. Al-Kahfi: 38", materi: "لٰكِنَّا۠  Jika dibaca waqof Na-nya tetap dibaca panjang, jjika dibaca washol Na-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            21: { arab: "وَيُطَافُ عَلَيْهِمْ بِاٰنِيَةٍ مِّنْ فِضَّةٍ وَّاَكْوَابٍ كَانَتْ قَوَارِيْرَا۠ ١٥ قَوَارِيْرَا۟ مِنْ فِضَّةٍ قَدَّرُوْهَا تَقْدِيْرًا ١٦", keterangan: "QS. Al-Insan: 15-16", materi: "كَانَتْ قَوَارِيْرَا۠  Jika dibaca waqof Ro-nya tetap dibaca panjang, jjika dibaca washol Ro-nya dibaca pendek. Jika waqof di Ro yang awwal, Ro-nya tetap dibaca panjang. Jika waqof di Ro yang akhir, Ro-nya dibaca sukun. Dan jka keduanya dibaca washol, maka Ro-nya bibaca pendek semua.", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            22: { arab: "اِنَّآ اَعْتَدْنَا لِلْكٰفِرِيْنَ سَلٰسِلَا۟ وَاَغْلٰلًا وَّسَعِيْرًا", keterangan: "QS. Al-Insan: 4", materi: "سَلٰسِلَا۟ Jika dibaca waqof La-nya boleh tetap dibaca panjang dan boleh dibaca sukun, jika dibaca washol La-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            23: { arab: "اِنْ يُّوْحٰىٓ اِلَيَّ اِلَّآ اَنَّمَآ اَنَا۠ نَذِيْرٌ مُّبِيْنٌ", keterangan: "QS. Sad: 70", materi: "(اَنَا۠, فَاَنَا۠, وَّاَنَا۠) Jika dibaca waqof Na-nya tetap dibaca panjang, jjika dibaca washol Na-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            24: { arab: "قُلْ اِنْ كَانَ لِلرَّحْمٰنِ وَلَدٌ ۖفَاَنَا۠ اَوَّلُ الْعٰبِدِيْنَ", keterangan: "QS. Az-Zukhruf: 81", materi: "(اَنَا۠, فَاَنَا۠, وَّاَنَا۠) Jika dibaca waqof Na-nya tetap dibaca panjang, jjika dibaca washol Na-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            25: { arab: "وَاِنَّ هٰذِهٖٓ اُمَّتُكُمْ اُمَّةً وَّاحِدَةً وَّاَنَا۠ رَبُّكُمْ فَاتَّقُوْنِ", keterangan: "QS. Al-Mu'minun: 52", materi: "(اَنَا۠, فَاَنَا۠, وَّاَنَا۠) Jika dibaca waqof Na-nya tetap dibaca panjang, jjika dibaca washol Na-nya dibaca pendek", kategori: "Hukum Alif • Alif didahului fathah dibaca pendek ketika washol dan tetap dibaca panjang ketika waqof" },
+            26: { arab: "لِّنُحْيِ َۧ بِهٖ بَلْدَةً مَّيْتًا وَّنُسْقِيَهٗ مِمَّا خَلَقْنَآ اَنْعَامًا وَّاَنَاسِيَّ كَثِيْرًا", keterangan: "QS. Al-Furqan: 49", materi: "اَنَاسِيَّ  Na-nya tetap dibaca panjang", kategori: "Hukum Alif • Na didahului alif yang tetap dibaca panjang" },
+            27: { arab: "وَاِنْ جَاهَدٰكَ عَلٰٓى اَنْ تُشْرِكَ بِيْ مَا لَيْسَ لَكَ بِهٖ عِلْمٌ فَلَا تُطِعْهُمَا وَصَاحِبْهُمَا فِى الدُّنْيَا مَعْرُوْفًا ۖوَّاتَّبِعْ سَبِيْلَ مَنْ اَنَابَ اِلَيَّۚ ثُمَّ اِلَيَّ مَرْجِعُكُمْ فَاُنَبِّئُكُمْ بِمَا كُنْتُمْ تَعْمَلُوْنَ", keterangan: "QS. Luqman: 15", materi: "اَنَابَ  Na-nya tetap dibaca panjang", kategori: "Hukum Alif • Na didahului alif yang tetap dibaca panjang" },
+            28: { arab: "وَالَّذِيْنَ اجْتَنَبُوا الطَّاغُوْتَ اَنْ يَّعْبُدُوْهَا وَاَنَابُوْٓا اِلَى اللّٰهِ لَهُمُ الْبُشْرٰىۚ فَبَشِّرْ عِبَادِۙ", keterangan: "QS. Az-Zumar: 17", materi: "اَنَابُوْٓا  Na-nya tetap dibaca panjang", kategori: "Hukum Alif • Na didahului alif yang tetap dibaca panjang" },
+            29: { arab: "اِنَّ الَّذِيْنَ لَا يَرْجُوْنَ لِقَاۤءَنَا وَرَضُوْا بِالْحَيٰوةِ الدُّنْيَا وَاطْمَـَٔنُّوْا بِهَا وَالَّذِيْنَ هُمْ عَنْ اٰيٰتِنَا غٰفِلُوْنَۙ", keterangan: "QS. Yunus: 7", materi: "لِقَاۤءَنَا  Na-nya dibaca panjang karena didahului hamzah", kategori: "Hukum Alif • Na yang didahului hamzah tetap dibaca panjang" },
+            30: { arab: "حَتّٰىٓ اِذَا جَاۤءَنَا قَالَ يٰلَيْتَ بَيْنِيْ وَبَيْنَكَ بُعْدَ الْمَشْرِقَيْنِ فَبِئْسَ الْقَرِيْنُ", keterangan: "QS. Az-Zukhruf: 38", materi: "جَاۤءَنَا  Na-nya dibaca panjang karena didahului hamzah", kategori: "Hukum Alif • Na yang didahului hamzah tetap dibaca panjang" },
+            31: { arab: "قَالُوْا بَلْ وَجَدْنَآ اٰبَاۤءَنَا كَذٰلِكَ يَفْعَلُوْنَ", keterangan: "QS. Asy-Syu'ara': 74", materi: "اٰبَاۤءَنَا  Na-nya dibaca panjang karena didahului hamzah", kategori: "Hukum Alif • Na yang didahului hamzah tetap dibaca panjang" },
+            32: { arab: "وَلَبِثُوْا فِيْ كَهْفِهِمْ ثَلٰثَ مِائَةٍ سِنِيْنَ وَازْدَادُوْا تِسْعًا", keterangan: "QS. Al-Kahfi: 25", materi: "مِائَةٍ  Alif didahului kasroh dianggap tidak ada", kategori: "Hukum Alif • Alif didahului kasroh dianggap tidak ada" },
+            33: { arab: "اَلْـٰٔنَ خَفَّفَ اللّٰهُ عَنْكُمْ وَعَلِمَ اَنَّ فِيْكُمْ ضَعْفًاۗ فَاِنْ يَّكُنْ مِّنْكُمْ مِّائَةٌ صَابِرَةٌ يَّغْلِبُوْا مِائَتَيْنِۚ وَاِنْ يَّكُنْ مِّنْكُمْ اَلْفٌ يَّغْلِبُوْٓا اَلْفَيْنِ بِاِذْنِ اللّٰهِ ۗوَاللّٰهُ مَعَ الصّٰبِرِيْنَ", keterangan: "QS. Al-Anfal: 66", materi: "مِّائَةٌ  Alif didahului kasroh dianggap tidak ada", kategori: "Hukum Alif • Alif didahului kasroh dianggap tidak ada" },
+            34: { arab: "وَاَشْرَقَتِ الْاَرْضُ بِنُوْرِ رَبِّهَا وَوُضِعَ الْكِتٰبُ وَجِايْۤءَ بِالنَّبِيّٖنَ وَالشُّهَدَاۤءِ وَقُضِيَ بَيْنَهُمْ بِالْحَقِّ وَهُمْ لَا يُظْلَمُوْنَ", keterangan: "QS. Az-Zumar: 69", materi: "مِائَتَيْنِ  Alif didahului kasroh dianggap tidak ada", kategori: "Hukum Alif • Alif didahului kasroh dianggap tidak ada" },
+            35: { arab: "وَجِايْۤءَ يَوْمَىِٕذٍۢ بِجَهَنَّمَۙ يَوْمَىِٕذٍ يَّتَذَكَّرُ الْاِنْسَانُ وَاَنّٰى لَهُ الذِّكْرٰىۗ", keterangan: "QS. Al-Fajr: 23", materi: "وَجِايْۤءَ Alif didahului kasroh dianggap tidak ada", kategori: "Hukum Alif • Alif didahului kasroh dianggap tidak ada" },
+            36: { arab: "فَاِذَا جَاۤءَ وَعْدُ اُوْلٰىهُمَا بَعَثْنَا عَلَيْكُمْ عِبَادًا لَّنَآ اُولِيْ بَأْسٍ شَدِيْدٍ فَجَاسُوْا خِلٰلَ الدِّيَارِۗ وَكَانَ وَعْدًا مَّفْعُوْلًا", keterangan: "QS. Al-Isra': 5", materi: "اُوْلٰىهُمَا  U-nya tetap dibaca panjang", kategori: "Hukum Waw • Waw didahului dhummah yang tetap dibaca panjang" },
+            37: { arab: "وَقَالَتْ اُوْلٰىهُمْ لِاُخْرٰىهُمْ فَمَا كَانَ لَكُمْ عَلَيْنَا مِنْ فَضْلٍ فَذُوْقُوا الْعَذَابَ بِمَا كُنْتُمْ تَكْسِبُوْنَ ࣖ", keterangan: "QS. Al-A'raf: 39", materi: "اُوْلٰىهُمْ  U-nya tetap dibaca panjang", kategori: "Hukum Waw • Waw didahului dhummah yang tetap dibaca panjang" },
+            38: { arab: "قَالَ هُمْ اُولَاۤءِ عَلٰٓى اَثَرِيْ وَعَجِلْتُ اِلَيْكَ رَبِّ لِتَرْضٰى", keterangan: "QS. Taha: 84", materi: "اُولَاۤءِ  U-nya dibaca pendek", kategori: "Hukum Waw • Waw didahului dhummah yang dibaca pendek (dianggap tidak ada)" },
+            39: { arab: "اُولٰۤىِٕكَ اَصْحٰبُ الْجَنَّةِ خٰلِدِيْنَ فِيْهَاۚ جَزَاۤءً ۢبِمَا كَانُوْا يَعْمَلُوْنَ", keterangan: "QS. Al-Ahqaf: 14", materi: "اُولٰۤىِٕكَ  U-nya dibaca pendek", kategori: "Hukum Waw • Waw didahului dhummah yang dibaca pendek (dianggap tidak ada)" },
+            40: { arab: "اَكُفَّارُكُمْ خَيْرٌ مِّنْ اُولٰۤىِٕكُمْ اَمْ لَكُمْ بَرَاۤءَةٌ فِى الزُّبُرِۚ", keterangan: "QS. Al-Qamar: 43", materi: "اُولٰۤىِٕكُمْ   U-nya dibaca pendek", kategori: "Hukum Waw • Waw didahului dhummah yang dibaca pendek (dianggap tidak ada)" },
+            41: { arab: "قَالُوْا نَحْنُ اُولُوْا قُوَّةٍ وَّاُولُوْا بَأْسٍ شَدِيْدٍ ەۙ وَّالْاَمْرُ اِلَيْكِ فَانْظُرِيْ مَاذَا تَأْمُرِيْنَ", keterangan: "QS. An-Naml: 33", materi: "اُولُوْ  U-nya dibaca pendek", kategori: "Hukum Waw • Waw didahului dhummah yang dibaca pendek (dianggap tidak ada)" },
+            42: { arab: "وَاذْكُرْ عِبٰدَنَآ اِبْرٰهِيْمَ وَاِسْحٰقَ وَيَعْقُوْبَ اُولِى الْاَيْدِيْ وَالْاَبْصَارِ", keterangan: "QS. Sad: 45", materi: "اُولِى  U-nya dibaca pendek", kategori: "Hukum Waw • Waw didahului dhummah yang dibaca pendek (dianggap tidak ada)" },
+            43: { arab: "اَسْكِنُوْهُنَّ مِنْ حَيْثُ سَكَنْتُمْ مِّنْ وُّجْدِكُمْ وَلَا تُضَاۤرُّوْهُنَّ لِتُضَيِّقُوْا عَلَيْهِنَّۗ وَاِنْ كُنَّ اُولٰتِ حَمْلٍ فَاَنْفِقُوْا عَلَيْهِنَّ حَتّٰى يَضَعْنَ حَمْلَهُنَّۚ فَاِنْ اَرْضَعْنَ لَكُمْ فَاٰتُوْهُنَّ اُجُوْرَهُنَّۚ وَأْتَمِرُوْا بَيْنَكُمْ بِمَعْرُوْفٍۚ وَاِنْ تَعَاسَرْتُمْ فَسَتُرْضِعُ لَهٗٓ اُخْرٰىۗ", keterangan: "QS. At-Talaq: 6", materi: "اُولٰتِ  U-nya dibaca pendek", kategori: "Hukum Waw • Waw didahului dhummah yang dibaca pendek (dianggap tidak ada)" },
+            44: { arab: "وَكَتَبْنَا لَهٗ فِى الْاَلْوَاحِ مِنْ كُلِّ شَيْءٍ مَّوْعِظَةً وَّتَفْصِيْلًا لِّكُلِّ شَيْءٍۚ فَخُذْهَا بِقُوَّةٍ وَّأْمُرْ قَوْمَكَ يَأْخُذُوْا بِاَحْسَنِهَا ۗسَاُورِيْكُمْ دَارَ الْفٰسِقِيْنَ", keterangan: "QS. Al-A'raf: 145", materi: "سَاُورِيْكُمْ  U-nya dibaca pendek", kategori: "Hukum Waw • Waw didahului dhummah yang dibaca pendek (dianggap tidak ada)" },
+            45: { arab: "وَاِنِّيْ خِفْتُ الْمَوَالِيَ مِنْ وَّرَاۤءِيْ وَكَانَتِ امْرَاَتِيْ عَاقِرًا فَهَبْ لِيْ مِنْ لَّدُنْكَ وَلِيًّا ۙ", keterangan: "QS. Maryam: 5", materi: "وَّرَاۤءِيْ  I-nya tetap dibaca panjang", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca panjang" },
+            46: { arab: "وَالّٰۤـِٔيْ يَىِٕسْنَ مِنَ الْمَحِيْضِ مِنْ نِّسَاۤىِٕكُمْ اِنِ ارْتَبْتُمْ فَعِدَّتُهُنَّ ثَلٰثَةُ اَشْهُرٍۙ وَّالّٰۤـِٔيْ لَمْ يَحِضْنَۗ وَاُولٰتُ الْاَحْمَالِ اَجَلُهُنَّ اَنْ يَّضَعْنَ حَمْلَهُنَّۗ وَمَنْ يَّتَّقِ اللّٰهَ يَجْعَلْ لَّهٗ مِنْ اَمْرِهٖ يُسْرًا", keterangan: "QS. At-Talaq: 4", materi: "والّٰۤـِٔيْ  I-nya tetap dibaca panjang", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca panjang" },
+            47: { arab: "اِلٰى فِرْعَوْنَ وَمَلَا۟ىِٕهٖ فَاسْتَكْبَرُوْا وَكَانُوْا قَوْمًا عَالِيْنَ ۚ", keterangan: "QS. Al-Mu'minun: 46", materi: "وَمَلَا۟ىِٕهٖ  I-nya dibaca pendek", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca pendek (dianggap tidak ada)" },
+            48: { arab: "فَمَآ اٰمَنَ لِمُوْسٰىٓ اِلَّا ذُرِّيَّةٌ مِّنْ قَوْمِهٖ عَلٰى خَوْفٍ مِّنْ فِرْعَوْنَ وَمَلَا۟ىِٕهِمْ اَنْ يَّفْتِنَهُمْ ۗوَاِنَّ فِرْعَوْنَ لَعَالٍ فِى الْاَرْضِۚ وَاِنَّهٗ لَمِنَ الْمُسْرِفِيْنَ", keterangan: "QS. Yunus: 83", materi: "وَمَلَا۟ىِٕهِمْ  I-nya dibaca pendek", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca pendek (dianggap tidak ada)" },
+            49: { arab: "وَمَا مُحَمَّدٌ اِلَّا رَسُوْلٌۚ قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ ۗ اَفَا۟ىِٕنْ مَّاتَ اَوْ قُتِلَ انْقَلَبْتُمْ عَلٰٓى اَعْقَابِكُمْ ۗ وَمَنْ يَّنْقَلِبْ عَلٰى عَقِبَيْهِ فَلَنْ يَّضُرَّ اللّٰهَ شَيْـًٔا ۗوَسَيَجْزِى اللّٰهُ الشّٰكِرِيْنَ", keterangan: "QS. Ali 'Imran: 144", materi: "اَفَا۟ىِٕنْ  I-nya dibaca pendek", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca pendek (dianggap tidak ada)" },
+            50: { arab: "وَمَا جَعَلْنَا لِبَشَرٍ مِّنْ قَبْلِكَ الْخُلْدَۗ اَفَا۟ىِٕنْ مِّتَّ فَهُمُ الْخٰلِدُوْنَ", keterangan: "QS. Al-Anbiya': 34", materi: "نَّبَإِ۟ى  I-nya dibaca pendek", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca pendek (dianggap tidak ada)" },
+            51: { arab: "وَلَقَدْ كُذِّبَتْ رُسُلٌ مِّنْ قَبْلِكَ فَصَبَرُوْا عَلٰى مَا كُذِّبُوْا وَاُوْذُوْا حَتّٰٓى اَتٰىهُمْ نَصْرُنَا ۚوَلَا مُبَدِّلَ لِكَلِمٰتِ اللّٰهِ ۚوَلَقَدْ جَاۤءَكَ مِنْ نَّبَإِ۟ى الْمُرْسَلِيْنَ", keterangan: "QS. Al-An'am: 34", materi: "نَّبَإِ۟ى  I-nya dibaca pendek", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca pendek (dianggap tidak ada)" },
+            52: { arab: "بِاَيِّىكُمُ الْمَفْتُوْنُ", keterangan: "QS. Al-Qalam: 6", materi: "بِاَيِّىكُمُ  Yi-nya dibaca pendek", kategori: "Hukum Ya • Ya sukun didahuui kasroh yang tetap dibaca pendek (dianggap tidak ada)" },
+            53: { arab: "وَالسَّمَاۤءَ بَنَيْنٰهَا بِاَيْىدٍ وَّاِنَّا لَمُوْسِعُوْنَ", keterangan: "QS. Az-Zariyat: 47", materi: "بِاَيْىدٍ  Ya didahului sukun dianggap tidak ada", kategori: "Hukum Ya • Ya didahului sukun dianggap tidak ada" },
+            54: { arab: "فَلَمَّا جَاۤءَ سُلَيْمٰنَ قَالَ اَتُمِدُّوْنَنِ بِمَالٍ فَمَآ اٰتٰىنِ َۧ اللّٰهُ خَيْرٌ مِّمَّآ اٰتٰىكُمْۚ بَلْ اَنْتُمْ بِهَدِيَّتِكُمْ تَفْرَحُوْنَ", keterangan: "QS. An-Naml: 36", materi: "ٓ اٰتٰىنِ َۧ اللّٰهُ Tulisannya tidak ada Ya-nya. Jika dibaca waqof boleh ditambah Ya dan boleh tidak ditambah Ya. Jika washol harus ditambah Ya.", kategori: "Hukum Ya • Ya yang tidak tertulis" },
+            55: { arab: "مَثَلُ الَّذِيْنَ اتَّخَذُوْا مِنْ دُوْنِ اللّٰهِ اَوْلِيَاۤءَ كَمَثَلِ الْعَنْكَبُوْتِۚ اِتَّخَذَتْ بَيْتًاۗ وَاِنَّ اَوْهَنَ الْبُيُوْتِ لَبَيْتُ الْعَنْكَبُوْتِۘ لَوْ كَانُوْا يَعْلَمُوْنَ", keterangan: "QS. Al-'Ankabut: 41", materi: "الْعَنْكَبُوْتِۚ اِتَّخَذَتْ Huruf sukun baik itu suskunnya asli atau waqof jika bertemu hamzah washol sukunnya diganti kasroh", kategori: "Hamzah Washol • Dibaca ketika di awal dan tidak dibaca ketika di tengah kalimah" },
+            56: { arab: "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْا لَا يَسْخَرْ قَوْمٌ مِّنْ قَوْمٍ عَسٰٓى اَنْ يَّكُوْنُوْا خَيْرًا مِّنْهُمْ وَلَا نِسَاۤءٌ مِّنْ نِّسَاۤءٍ عَسٰٓى اَنْ يَّكُنَّ خَيْرًا مِّنْهُنَّۚ وَلَا تَلْمِزُوْٓا اَنْفُسَكُمْ وَلَا تَنَابَزُوْا بِالْاَلْقَابِۗ بِئْسَ الِاسْمُ الْفُسُوْقُ بَعْدَ الْاِيْمَانِۚ وَمَنْ لَّمْ يَتُبْ فَاُولٰۤىِٕكَ هُمُ الظّٰلِمُوْنَ", keterangan: "QS. Al-Hujurat: 11", materi: "بِئْسَ الِاسْمُ  Lam-nya dibaca kasroh karena lam sukun bertemu hamzah washol", kategori: "Hamzah Washol • Huruf sukun jika bertemu hamzah washol sukunnya diganti kasroh" },
+            57: { arab: "الۤمّۤ ١ اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ الْحَيُّ الْقَيُّوْمُۗ ٢", keterangan: "QS. Ali 'Imran: 1-2", materi: "الۤمّۤ ١ اَللّٰهُ I-nya dibaca pendek. Jika dibaca washol Mim-nya dibaca fathah dan Mad sebelumnya boleh 2 harokat atau 6 harokat", kategori: "Hamzah Washol • Mim sukun jika bertemu hamzah washol, jika washol mim-nya dibaca fathah" },
+            58: { arab: "اِذْ قَالُوْا لَيُوْسُفُ وَاَخُوْهُ اَحَبُّ اِلٰٓى اَبِيْنَا مِنَّا وَنَحْنُ عُصْبَةٌ ۗاِنَّ اَبَانَا لَفِيْ ضَلٰلٍ مُّبِيْنٍۙ ٨ ۨاقْتُلُوْا يُوْسُفَ اَوِ اطْرَحُوْهُ اَرْضًا يَّخْلُ لَكُمْ وَجْهُ اَبِيْكُمْ وَتَكُوْنُوْا مِنْۢ بَعْدِهٖ قَوْمًا صٰلِحِيْنَ ٩", keterangan: "QS. Yusuf: 8-9", materi: "مُّبِيْنٍۙ ٨ ۨاقْتُلُوْا  Tanwin jika bertemu hamzah washol, jika washol nun-nya tanwin dibaca kasroh", kategori: "Hamzah Washol • Tanwin jika bertemu hamzah washol, jika wahol nun-nya tanwin dibaca kasroh" },
+            59: { arab: "قُلْ هُوَ اللّٰهُ اَحَدٌۚ ١ اَللّٰهُ الصَّمَدُۚ ٢", keterangan: "QS. Al-Ikhlas: 1-2", materi: "اَحَدٌۚ ١ اَللّٰهُ Tanwin jika bertemu hamzah washol, jika washol nun-nya tanwin dibaca kasroh", kategori: "Hamzah Washol • Tanwin jika bertemu hamzah washol, jika wahol nun-nya tanwin dibaca kasroh" },
+            60: { arab: "ضَرَبَ اللّٰهُ مَثَلًا رَّجُلًا فِيْهِ شُرَكَاۤءُ مُتَشٰكِسُوْنَ وَرَجُلًا سَلَمًا لِّرَجُلٍ هَلْ يَسْتَوِيٰنِ مَثَلًا ۗ اَلْحَمْدُ لِلّٰهِ ۗبَلْ اَكْثَرُهُمْ لَا يَعْلَمُوْنَ ٢٩", keterangan: "QS. Az-Zumar: 29", materi: "مَثَلًا ۗ اَلْحَمْدُ لِلّٰهِ  Jika wasol, harokat sebelum nun kecil selalu dibaca pendek termasuk fathatain yang ada Alifnya", kategori: "Hamzah Washol • Tanwin jika bertemu hamzah washol, jika wahol nun-nya tanwin dibaca kasroh" },
+            61: { arab: "قُلْ اَرَءَيْتُمْ مَّا تَدْعُوْنَ مِنْ دُوْنِ اللّٰهِ اَرُوْنِيْ مَاذَا خَلَقُوْا مِنَ الْاَرْضِ اَمْ لَهُمْ شِرْكٌ فِى السَّمٰوٰتِ ۖائْتُوْنِيْ بِكِتٰبٍ مِّنْ قَبْلِ هٰذَآ اَوْ اَثٰرَةٍ مِّنْ عِلْمٍ اِنْ كُنْتُمْ صٰدِقِيْنَ ٤", keterangan: "QS. Al-Ahqaf: 4", materi: "ائْتُوْنِيْ  Hamzah washol jika bertemu hamzah, hamzah yang kedua diganti huruf mad (Ya sukun)", kategori: "Hamzah Washol • Hamzah washol jika bertemu hamzah, hamzah yang kedua diganti huruf mad" },
+            62: { arab: "قَالُوْا يٰٓاَبَانَا مَا لَكَ لَا تَأْمَنَّ۫ا عَلٰى يُوْسُفَ وَاِنَّا لَهٗ لَنٰصِحُوْنَ", keterangan: "QS. Yusuf: 11", materi: "لَا تَأْمَنَّ۫ا   Boleh dibaca Isymam (mencampurkan Dhummah pada sukun dengan memoncongkan bibir) dan boleh dibaca Ikhtilash (membaca harokat dengan samar dan cepat sehingga suaranya tinggal 2/3 harokat.", kategori: "Huruf Dan Harokat • Isymam dan ikhtilas" },
+            63: { arab: "وَلَوْ جَعَلْنٰهُ قُرْاٰنًا اَعْجَمِيًّا لَّقَالُوْا لَوْلَا فُصِّلَتْ اٰيٰتُهٗ ۗ ءَاَ۬عْجَمِيٌّ وَّعَرَبِيٌّ ۗ قُلْ هُوَ لِلَّذِيْنَ اٰمَنُوْا هُدًى وَّشِفَاۤءٌ ۗوَالَّذِيْنَ لَا يُؤْمِنُوْنَ فِيْٓ اٰذَانِهِمْ وَقْرٌ وَّهُوَ عَلَيْهِمْ عَمًىۗ اُولٰۤىِٕكَ يُنَادَوْنَ مِنْ مَّكَانٍۢ بَعِيْدٍ ࣖ", keterangan: "QS. Fussilat: 44", materi: "ءَاَ۬عْجَمِيٌّ  Hamzah kedua harus dibaca tashil (membaca antara Hamzah dan Alif)", kategori: "Huruf Dan Harokat • Harus Tashil" },
+            64: { arab: "اَثُمَّ اِذَا مَا وَقَعَ اٰمَنْتُمْ بِهٖۗ اٰۤلْـٰٔنَ وَقَدْ كُنْتُمْ بِهٖ تَسْتَعْجِلُوْنَ", keterangan: "QS. Yunus: 51", materi: "اٰۤلْـٰٔنَ   Boleh dibaca Tashil  dan boleh dibaca Ibdal", kategori: "Huruf Dan Harokat • Boleh Tashil boleh ibdal" },
+            65: { arab: "اٰۤلْـٰٔنَ وَقَدْ عَصَيْتَ قَبْلُ وَكُنْتَ مِنَ الْمُفْسِدِيْنَ", keterangan: "QS. Yunus: 91", materi: "اٰۤلْـٰٔنَ   Boleh dibaca Tashil  dan boleh dibaca Ibdal", kategori: "Huruf Dan Harokat • Boleh Tashil boleh ibdal" },
+            66: { arab: "قُلْ اَرَءَيْتُمْ مَّآ اَنْزَلَ اللّٰهُ لَكُمْ مِّنْ رِّزْقٍ فَجَعَلْتُمْ مِّنْهُ حَرَامًا وَّحَلٰلًا ۗ قُلْ ءٰۤاللّٰهُ اَذِنَ لَكُمْ اَمْ عَلَى اللّٰهِ تَفْتَرُوْنَ", keterangan: "QS. Yunus: 59", materi: "ءٰۤاللّٰهُ  Boleh dibaca Tashil  dan boleh dibaca Ibdal", kategori: "Huruf Dan Harokat • Boleh Tashil boleh ibdal" },
+            67: { arab: "قُلِ الْحَمْدُ لِلّٰهِ وَسَلٰمٌ عَلٰى عِبَادِهِ الَّذِيْنَ اصْطَفٰىۗ ءٰۤاللّٰهُ خَيْرٌ اَمَّا يُشْرِكُوْنَ ۔", keterangan: "QS. An-Naml: 59", materi: "ءٰۤاللّٰهُ  Boleh dibaca Tashil  dan boleh dibaca Ibdal", kategori: "Huruf Dan Harokat • Boleh Tashil boleh ibdal" },
+            68: { arab: "وَمِنَ الْاِبِلِ اثْنَيْنِ وَمِنَ الْبَقَرِ اثْنَيْنِۗ قُلْ ءٰۤالذَّكَرَيْنِ حَرَّمَ اَمِ الْاُنْثَيَيْنِ اَمَّا اشْتَمَلَتْ عَلَيْهِ اَرْحَامُ الْاُنْثَيَيْنِۗ اَمْ كُنْتُمْ شُهَدَاۤءَ اِذْ وَصّٰىكُمُ اللّٰهُ بِهٰذَاۚ فَمَنْ اَظْلَمُ مِمَّنِ افْتَرٰى عَلَى اللّٰهِ كَذِبًا لِّيُضِلَّ النَّاسَ بِغَيْرِ عِلْمٍۗ اِنَّ اللّٰهَ لَا يَهْدِى الْقَوْمَ الظّٰلِمِيْنَ ࣖ", keterangan: "QS. Al-An'am: 144", materi: "ءٰۤالذَّكَرَيْن  Boleh dibaca Tashil  dan boleh dibaca Ibdal", kategori: "Huruf Dan Harokat • Boleh Tashil boleh ibdal" },
+            69: { arab: "وَقَالَ ارْكَبُوْا فِيْهَا بِسْمِ اللّٰهِ مَجْرٰ۪ىهَا وَمُرْسٰىهَا ۗاِنَّ رَبِّيْ لَغَفُوْرٌ رَّحِيْمٌ", keterangan: "QS. Hud: 41", materi: "مَجْرٰ۪ىهَا Ro-nya harus dibaca imalah (mencondongkan alif mendekati kepada Ya", kategori: "Huruf Dan Harokat • Imalah" },
+            70: { arab: "اَلْحَمْدُ لِلّٰهِ الَّذِيْٓ اَنْزَلَ عَلٰى عَبْدِهِ الْكِتٰبَ وَلَمْ يَجْعَلْ لَّهٗ عِوَجًا ۜ ١ قَيِّمًا لِّيُنْذِرَ بَأْسًا شَدِيْدًا مِّنْ لَّدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِيْنَ الَّذِيْنَ يَعْمَلُوْنَ الصّٰلِحٰتِ اَنَّ لَهُمْ اَجْرًا حَسَنًاۙ ٢", keterangan: "QS. Al-Kahfi: 1-2", materi: "عِوَجًا ۜ ١ قَيِّمًا  Harus dibaca saktah (berhenti sejenak sekedar satu alif tanpa bernafas)", kategori: "Huruf Dan Harokat • Saktah" },
+            71: { arab: "قَالُوْا يٰوَيْلَنَا مَنْۢ بَعَثَنَا مِنْ مَّرْقَدِنَا ۜهٰذَا مَا وَعَدَ الرَّحْمٰنُ وَصَدَقَ الْمُرْسَلُوْنَ ٥٢", keterangan: "QS. Yasin: 52", materi: "مِنْ مَّرْقَدِنَا ۜهٰذَا  Harus dibaca saktah (berhenti sejenak sekedar satu alif tanpa bernafas)", kategori: "Huruf Dan Harokat • Saktah" },
+            72: { arab: "وَقِيْلَ مَنْ ۜرَاقٍۙ ٢٧", keterangan: "QS. Al-Qiyamah: 27", materi: "وَقِيْلَ مَنْ ۜرَاقٍۙ  Harus dibaca saktah (berhenti sejenak sekedar satu alif tanpa bernafas)", kategori: "Huruf Dan Harokat • Saktah" },
+            73: { arab: "كَلَّا بَلْ ۜرَانَ عَلٰى قُلُوْبِهِمْ مَّا كَانُوْا يَكْسِبُوْنَ ١٤", keterangan: "QS. Al-Mutaffifin: 14", materi: "كَلَّا بَلْ ۜرَانَ  Harus dibaca saktah (berhenti sejenak sekedar satu alif tanpa bernafas)", kategori: "Huruf Dan Harokat • Saktah" },
+            74: { arab: "وَالَّذِيْنَ اٰمَنُوْا مِنْۢ بَعْدُ وَهَاجَرُوْا وَجَاهَدُوْا مَعَكُمْ فَاُولٰۤىِٕكَ مِنْكُمْۗ وَاُولُوا الْاَرْحَامِ بَعْضُهُمْ اَوْلٰى بِبَعْضٍ فِيْ كِتٰبِ اللّٰهِ ۗاِنَّ اللّٰهَ بِكُلِّ شَيْءٍ عَلِيْمٌ ࣖ ٧٥  بَرَاۤءَةٌ مِّنَ اللّٰهِ وَرَسُوْلِهٖٓ اِلَى الَّذِيْنَ عَاهَدْتُّمْ مِّنَ الْمُشْرِكِيْنَۗ ١", keterangan: "QS. Al-Anfal: 75 - QS. At-Taubah: 1", materi: "عَلِيْمٌ. بَرَاۤءَةٌ  Boleh dibaca saktah atau dibaca washol /Iqlab dan boleh dibaca waqof", kategori: "Huruf Dan Harokat • Kalimat yang boleh dibaca saktah atau tidak saat dibaca washol" },
+            75: { arab: "مَآ اَغْنٰى عَنِّيْ مَالِيَهْۚ ٢٨ هَلَكَ عَنِّيْ سُلْطٰنِيَهْۚ ٢٩", keterangan: "QS. Al-Haqqah: 28-29", materi: "مَالِيَهْۚ ٢٨ هَلَكَ  JIka dibaca washol Ha sukun boleh dibaca idhar dengan saktah dan boleh dibaca idghom", kategori: "Huruf Dan Harokat • Kalimat yang boleh dibaca saktah atau tidak saat dibaca washol" },
+            76: { arab: "اَللّٰهُ الَّذِيْ خَلَقَكُمْ مِّنْ ضَعْفٍ ثُمَّ جَعَلَ مِنْۢ بَعْدِ ضَعْفٍ قُوَّةً ثُمَّ جَعَلَ مِنْۢ بَعْدِ قُوَّةٍ ضَعْفًا وَّشَيْبَةً ۗيَخْلُقُ مَا يَشَاۤءُۚ وَهُوَ الْعَلِيْمُ الْقَدِيْرُ ٥٤", keterangan: "QS. Ar-Rum: 54", materi: "ضَعْفٍ – ضَعْفٍ – ضَعْفًا   Dlad-nya boleh dibaca fathah dan boleh dibaca dhummah", kategori: "Huruf Dan Harokat • Huruf yang boleh dibaca fathah atau dhummah" },
+            77: { arab: "مَنْ ذَا الَّذِيْ يُقْرِضُ اللّٰهَ قَرْضًا حَسَنًا فَيُضٰعِفَهٗ لَهٗٓ اَضْعَافًا كَثِيْرَةً ۗوَاللّٰهُ يَقْبِضُ وَيَبْصُۣطُۖ وَاِلَيْهِ تُرْجَعُوْنَ ٢٤٥", keterangan: "QS. Al-Baqarah: 245", materi: "يَبْصُۣطُ   Diatas Shod ada tandanya Sin kecil, Shod harus dibaca Sin", kategori: "Huruf Dan Harokat • Shod yang ada tandanya sin kecil yang harus dibaca sin" },
+            78: { arab: "اَوَعَجِبْتُمْ اَنْ جَاۤءَكُمْ ذِكْرٌ مِّنْ رَّبِّكُمْ عَلٰى رَجُلٍ مِّنْكُمْ لِيُنْذِرَكُمْۗ وَاذْكُرُوْٓا اِذْ جَعَلَكُمْ خُلَفَاۤءَ مِنْۢ بَعْدِ قَوْمِ نُوْحٍ وَّزَادَكُمْ فِى الْخَلْقِ بَصْۣطَةً ۚفَاذْكُرُوْٓا اٰلَاۤءَ اللّٰهِ لَعَلَّكُمْ تُفْلِحُوْنَ ٦٩", keterangan: "QS. Al-A'raf: 69", materi: "بَصْۣطَةً   Diatas Shod ada tandanya Sin kecil, Shod harus dibaca Sin", kategori: "Huruf Dan Harokat • Shod yang ada tandanya sin kecil yang harus dibaca sin" },
+            79: { arab: "اَمْ عِنْدَهُمْ خَزَاۤىِٕنُ رَبِّكَ اَمْ هُمُ الْمُصَۣيْطِرُوْنَۗ ٣٧", keterangan: "QS. At-Tur: 37", materi: "اَمْ هُمُ الْمُصَۣيْطِرُوْنَۗ  Diatas Shod ada tandanya Sin kecil, Shod boleh tetap dibaca Shod dan boleh dibaca Sin", kategori: "Huruf Dan Harokat • Shod yang ada tandanya sin kecil yang boleh dibaca shod dan boleh dibaca sin" },
+            80: { arab: "لَّسْتَ عَلَيْهِمْ بِمُصَيْطِرٍۙ ٢٢", keterangan: "QS. Al-Gasyiyah: 22", materi: "بِمُصَيْطِرٍۙ   Diatas Shod ada tandanya Sin kecil, Shod harus tetap dibaca Shod", kategori: "Huruf Dan Harokat • Shod yang ada tandanya sin kecil yang harus tetap dibaca shod" },
+            81: { arab: "يُّضٰعَفْ لَهُ الْعَذَابُ يَوْمَ الْقِيٰمَةِ وَيَخْلُدْ فِيْهٖ مُهَانًا ۙ ٦٩", keterangan: "QS. Al-Furqan: 69", materi: "فِيْهٖ   Lafadz Fiihi, Hi-nya dibaca panjang. Di Al Qur’an hanya ada satu", kategori: "Huruf Dan Harokat • Kalimah yang sering dibaca salah" },
+            82: { arab: "وَقَالَ الَّذِيْنَ كَفَرُوْا رَبَّنَآ اَرِنَا الَّذَيْنِ اَضَلّٰنَا مِنَ الْجِنِّ وَالْاِنْسِ نَجْعَلْهُمَا تَحْتَ اَقْدَامِنَا لِيَكُوْنَا مِنَ الْاَسْفَلِيْنَ ٢٩", keterangan: "QS. Fussilat: 29", materi: "اَرِنَا الَّذَيْنِ  Dzalnya dibaca fathah, bukan kasroh", kategori: "Huruf Dan Harokat • Kalimah yang sering dibaca salah" },
+            83: { arab: "وَضَرَبَ اللّٰهُ مَثَلًا رَّجُلَيْنِ اَحَدُهُمَآ اَبْكَمُ لَا يَقْدِرُ عَلٰى شَيْءٍ وَّهُوَ كَلٌّ عَلٰى مَوْلٰىهُ ۗ اَيْنَمَا يُوَجِّهْهُّ لَا يَأْتِ بِخَيْرٍ ۖهَلْ يَسْتَوِيْ هُوَۙ وَمَنْ يَّأْمُرُ بِالْعَدْلِ وَهُوَ عَلٰى صِرَاطٍ مُّسْتَقِيْمٍ ࣖ ٧٦", keterangan: "QS. An-Nahl: 76", materi: "وَّهُوَ كَلٌّ  Kaf-nya dibaca fathah bukan dhummah", kategori: "Huruf Dan Harokat • Kalimah yang sering dibaca salah" }
+        };
+
+        const totalAyat = Object.keys(daftarAyat).length;
+        let statusAngka = {};
+
+        function inisialisasi() {
+            document.getElementById('total-info').innerText = totalAyat;
+            document.getElementById('total-count').innerText = totalAyat;
+            for (let i = 1; i <= totalAyat; i++) {
+                statusAngka[i] = true;
+            }
+            renderGrid();
+            updateSisaCount();
+            tampilkanMenuUtama();
+        }
+
+        function renderGrid() {
+            const gridContainer = document.getElementById('grid-angka');
+            gridContainer.innerHTML = '';
+
+            for (let i = 1; i <= totalAyat; i++) {
+                const btn = document.createElement('button');
+                btn.innerText = i;
+                
+                if (statusAngka[i]) {
+                    btn.className = "h-12 bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-500 text-emerald-900 hover:bg-amber-400 hover:border-amber-500 hover:text-emerald-950 font-extrabold text-base md:text-lg rounded-xl shadow-sm transition-all cursor-pointer flex items-center justify-center transform hover:scale-105";
+                    btn.onclick = () => bukaAyat(i);
+                } else {
+                    btn.className = "h-12 bg-slate-100 border-2 border-transparent text-transparent rounded-xl pointer-events-none opacity-0 transition-all";
+                }
+                gridContainer.appendChild(btn);
+            }
+        }
+
+        function bukaAyat(nomor) {
+            statusAngka[nomor] = false;
+
+            const data = daftarAyat[nomor];
+            document.getElementById('display-nomor').innerText = nomor;
+            document.getElementById('display-teks').innerText = data.arab;
+            document.getElementById('display-surat').innerText = data.keterangan;
+            document.getElementById('display-kategori').innerText = data.kategori;
+            document.getElementById('display-materi').innerText = data.materi;
+
+            // Sembunyikan kunci bacaan ghorib secara default saat ayat baru dibuka
+            document.getElementById('box-materi').classList.add('hidden');
+            document.getElementById('btn-toggle-materi').innerText = "👁️ Tampilkan Kunci Bacaan Ghorib";
+
+            document.getElementById('view-menu').classList.add('hidden');
+            document.getElementById('view-ayat').classList.remove('hidden');
+
+            updateSisaCount();
+        }
+
+        function toggleMateri() {
+            const box = document.getElementById('box-materi');
+            const btn = document.getElementById('btn-toggle-materi');
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btn.innerText = "🙈 Sembunyikan Kunci Bacaan Ghorib";
+            } else {
+                box.classList.add('hidden');
+                btn.innerText = "👁️ Tampilkan Kunci Bacaan Ghorib";
+            }
+        }
+
+        function kembaliKeMenu() {
+            document.getElementById('view-ayat').classList.add('hidden');
+            document.getElementById('view-menu').classList.remove('hidden');
+            renderGrid();
+            cekSelesai();
+        }
+
+        function pilihAcakOtomatis() {
+            const sisaKeys = Object.keys(statusAngka).filter(k => statusAngka[k]);
+
+            if (sisaKeys.length === 0) {
+                alert("Semua angka sudah dipilih!");
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * sisaKeys.length);
+            const terpilih = parseInt(sisaKeys[randomIndex]);
+
+            bukaAyat(terpilih);
+        }
+
+        function updateSisaCount() {
+            const sisa = Object.values(statusAngka).filter(val => val === true).length;
+            document.getElementById('sisa-count').innerText = sisa;
+        }
+
+        function cekSelesai() {
+            const sisa = Object.values(statusAngka).filter(val => val === true).length;
+            if (sisa === 0) {
+                setTimeout(() => {
+                    alert("Alhamdulillah, semua " + totalAyat + " potongan ayat telah selesai dipilih!");
+                }, 200);
+            }
+        }
+
+        function resetAplikasi() {
+            if (confirm("Mulai ulang dari awal dan tampilkan semua " + totalAyat + " angka kembali?")) {
+                inisialisasi();
+            }
+        }
+
+        function tampilkanMenuUtama() {
+            document.getElementById('view-ayat').classList.add('hidden');
+            document.getElementById('view-menu').classList.remove('hidden');
+        }
+
+        window.onload = inisialisasi;
+    </script>
+</body>
+</html>
